@@ -1,0 +1,7 @@
+# Зависимости composer
+/vendor/
+
+# Материалы отчёта
+/report.typ
+/report.pdf
+/screenshots/
