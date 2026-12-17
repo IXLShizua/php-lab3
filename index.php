@@ -9,11 +9,8 @@ use App\Vector;
 // Без аргумента выполняются оба раздела, с аргументом - один:
 // php index.php 1 - магические методы, php index.php 2 - геометрия.
 $task = (int) ($argv[1] ?? 0);
-$need = static function (int $n) use ($task): bool {
-    return $task === 0 || $task === $n;
-};
 
-if ($need(1)) {
+if ($task === 0 || $task === 1) {
     echo "=== Магические методы ===\n";
 
     $magic = new MagicClass();
@@ -48,7 +45,7 @@ if ($need(1)) {
     $restored = eval('return ' . $exported . ';');
 }
 
-if ($need(2)) {
+if ($task === 0 || $task === 2) {
     echo "\n=== Геометрия ===\n";
 
     $t1 = new Point(3, 4);
