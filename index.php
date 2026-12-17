@@ -6,60 +6,71 @@ use App\MagicClass;
 use App\Point;
 use App\Vector;
 
-echo "=== Магические методы ===\n";
+// Без аргумента выполняются оба раздела, с аргументом - один:
+// php index.php 1 - магические методы, php index.php 2 - геометрия.
+$task = (int) ($argv[1] ?? 0);
+$need = static function (int $n) use ($task): bool {
+    return $task === 0 || $task === $n;
+};
 
-$magic = new MagicClass();
+if ($need(1)) {
+    echo "=== Магические методы ===\n";
 
-$magic->name = 'Студент';
-echo $magic->name . "\n";
+    $magic = new MagicClass();
 
-var_dump(isset($magic->name));
-unset($magic->name);
-var_dump(isset($magic->name));
+    $magic->name = 'Студент';
+    echo $magic->name . "\n";
 
-$magic->someMethod(1, 2);
+    var_dump(isset($magic->name));
+    unset($magic->name);
+    var_dump(isset($magic->name));
 
-MagicClass::someStaticMethod();
+    $magic->someMethod(1, 2);
 
-echo "Это объект: $magic\n";
+    MagicClass::someStaticMethod();
 
-$magic('аргумент');
+    echo "Это объект: $magic\n";
 
-$copy = clone $magic;
+    $magic('аргумент');
 
-$serialized = serialize($magic);
-echo "Сериализованная строка: $serialized\n";
-unserialize($serialized);
+    $copy = clone $magic;
 
-$magic->__sleep();
-$magic->__wakeup();
+    $serialized = serialize($magic);
+    echo "Сериализованная строка: $serialized\n";
+    unserialize($serialized);
 
-var_dump($magic);
+    $magic->__sleep();
+    $magic->__wakeup();
 
-$exported = var_export($magic, true);
-$restored = eval('return ' . $exported . ';');
+    var_dump($magic);
 
-echo "\n=== Геометрия ===\n";
+    $exported = var_export($magic, true);
+    $restored = eval('return ' . $exported . ';');
+}
 
-$t1 = new Point(3, 4);
-echo "T1 = $t1\n";
+if ($need(2)) {
+    echo "\n=== Геометрия ===\n";
 
-$v1 = new Vector(3, 4);
-echo "V1 = $v1\n";
+    $t1 = new Point(3, 4);
+    echo "T1 = $t1\n";
 
-$v2 = new Vector(0, 0);
-echo "V2 = $v2, нулевой: " . ($v2->isZero() ? 'да' : 'нет') . "\n";
+    $v1 = new Vector(3, 4);
+    echo "V1 = $v1\n";
 
-$v3 = new Vector(-$v1->y, $v1->x);
-echo "V3 = $v3\n";
+    $v2 = new Vector(0, 0);
+    echo "V2 = $v2, нулевой: " . ($v2->isZero() ? 'да' : 'нет') . "\n";
 
-echo "Длина V1 = " . $v1->length() . "\n";
-echo "Длина V2 = " . $v2->length() . "\n";
-echo "Длина V3 = " . $v3->length() . "\n";
+    $v3 = new Vector(-$v1->y, $v1->x);
+    echo "V3 = $v3\n";
 
-echo "V1 и V3 перпендикулярны: "
-    . ($v1->isPerpendicularTo($v3) ? 'да' : 'нет') . "\n";
+    echo "Длина V1 = " . $v1->length() . "\n";
+    echo "Длина V2 = " . $v2->length() . "\n";
+    echo "Длина V3 = " . $v3->length() . "\n";
 
-echo "T1 до переноса: $t1\n";
-$t1->moveByVector($v1);
-echo "T1 после переноса на V1: $t1\n";
+    echo "V1 и V3 перпендикулярны: "
+        . ($v1->isPerpendicularTo($v3) ? 'да' : 'нет') . "\n";
+
+    echo "T1 до переноса: $t1\n";
+    $t1->moveByVector($v1);
+    echo "T1 после переноса на V1: $t1\n";
+}
